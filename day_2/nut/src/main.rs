@@ -9,18 +9,27 @@ use {
 
 fn main() {
     let mut instruction_list = read_instructions("instructions.txt");
+    //part 1
+    calculate(&instruction_list);
+
+    //part 2
     instruction_list.sort_by_key(|ins| (ins != "r", Reverse(position(ins))));
+    calculate(&instruction_list);
+}
+
+fn calculate(instruction_list: &[String]) {
     let distance_map: HashMap<(String, String), i32> = preanut();
     let mut distance_travelled: i32 = 0;
     let mut current: String = "r".to_string();
 
     for instruction in instruction_list {
         distance_travelled += distance_map.get(&(current, instruction.clone())).unwrap();
-        current = instruction
+        current = instruction.to_string();
     }
 
     println!("{distance_travelled}");
 }
+
 
 fn position(waypoint: &str) -> i32 {
     match waypoint {
@@ -46,8 +55,6 @@ fn read_instructions(file_name: &str) -> Vec<String> {
 
     return iter_instructions;
 }
-
-
 
 //precompute distance, yes this is a nut pun
 fn preanut() -> HashMap<(String, String), i32> {
